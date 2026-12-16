@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <AssemblyName>CallMuteDetector</AssemblyName>
+    <RootNamespace>CallMuteDetector</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="vendor\windivert\WinDivert-2.2.2-A\x64\WinDivert.dll" LogicalName="CallMuteDetector.Embedded.WinDivert.dll" />
+    <EmbeddedResource Include="vendor\windivert\WinDivert-2.2.2-A\x64\WinDivert64.sys" LogicalName="CallMuteDetector.Embedded.WinDivert64.sys" />
+  </ItemGroup>
+
+</Project>
