@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+vendor/
+crash.log
+*.user
+*.suo
+.vs/
+*.pcap
+*.pcapng
