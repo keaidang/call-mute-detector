@@ -7,6 +7,12 @@
 > - **完全只读旁路监听**：仅使用操作系统网络层（WinDivert `SNIFF` 模式）统计数据包头部特征与频率，**不注入、不 Hook、不修改 QQ 进程或内存，也不破解/窃听任何语音通话内容**。
 > - **仅限合法合规娱乐与学习**：请在个人设备及通话双方友善、知情的场景下使用，切勿用于任何侵犯隐私或违反相关法律法规的用途。
 
+> **平台支持与手机端限制说明**
+>
+> - **仅支持 Windows 10 / 11（64 位）电脑端**。
+> - **为什么暂不支持手机端（Android / iOS）？** 受限于手机操作系统的应用沙盒与底层网络抓包权限等技术限制（未 Root / 未越狱设备上无法直接旁路捕获其他 App 的原始 UDP 载荷），目前**无法直接在手机上运行检测**。
+> - **手机连麦时的实用技巧**：如果你正在手机端和对方连麦、临时想检测一下对方有没有偷偷闭麦，直接打开**电脑端 QQ**，点击界面上方通话条里的 **「在此接听」** 将通话无缝抓接到电脑端即可立即开始检测，**无需挂断重拨**。
+
 ---
 
 ## 核心功能
@@ -49,9 +55,16 @@
 
 ## 快速上手
 
-### 环境要求
+### 直接下载（推荐，免编译）
+前往 [GitHub Releases 最新版](https://github.com/keaidang/qq-mute-detector/releases/latest) 下载 Windows 压缩包：
+- **`QQMuteDetector-v1.0.0-win-x64-standalone.zip`**（**推荐**）：免安装 .NET 运行库，解压后直接运行。
+- **`QQMuteDetector-v1.0.0-win-x64-net8.zip`**：轻量版（体积仅百余 KB），适合本机已安装 [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) 的用户。
+
+解压后右键或双击 `QQMuteDetector.exe`，在弹出的 Windows UAC 提示框中点击 **「是」** 即可运行（注意保留同目录下的 `WinDivert.dll` 和 `WinDivert64.sys`）。
+
+### 源码编译环境要求
 - Windows 10 / 11（64 位）
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)（仅编译需要；如需发给未安装 .NET 8 的朋友运行，见下文自包含打包方式）
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)（仅自行编译需要）
 
 ### 一键编译与打包
 在 `qq-mute-detector` 目录下运行（如需代理下载 WinDivert，可附加 `-Proxy`）：
